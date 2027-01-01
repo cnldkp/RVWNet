@@ -1,91 +1,183 @@
 # RVWNet
 
-RVWNet 的 LiDAR 点云语义分割代码，基于 PyTorch、MMEngine 和 MMDetection3D，提供 SemanticKITTI 与 nuScenes 配置，以及小波模块、评测和可视化工具。
+**LiDAR semantic segmentation with range-view wavelet refinement.**
 
-RVWNet 利用距离图像的观测结构和空间结构进行语义分割。原仓库 README 报告 SemanticKITTI 与 nuScenes 验证集的 mIoU 分别为 70.4 和 78.3；本次代码整理未重新复现这些指标，验证范围见 [验证记录](docs/VALIDATION.md)。
+[Installation](#installation) · [Data Preparation](#data-preparation) · [Getting Started](#getting-started) · [Main Results](#main-results) · [License](#license) · [Acknowledgements](#acknowledgements)
 
-项目 Python 包统一为 `rvwnet`，主模型为 `RVWNet`，骨干为 `RVWNetBackbone`，解码头为 `RVWNetHead`。第三方算法名称和来源信息保持原样。
+## About
 
-## 安装
+RVWNet is a LiDAR semantic segmentation framework that combines range-view features with mask-aware wavelet refinement and anisotropic wavelet context. This repository provides PyTorch implementations, training configurations, and evaluation tools for SemanticKITTI and nuScenes, built on [FRNet](https://github.com/Xiangxu-0103/FRNet) and [MMDetection3D](https://github.com/open-mmlab/mmdetection3d).
 
-详细步骤和已检查的环境见 [安装说明](docs/INSTALL.md)。CUDA、PyTorch、MMCV 和 torch-scatter 必须匹配；不能仅安装 `mmcv-lite`。
+The codebase includes:
 
-```bash
-# 在已配置 PyTorch / CUDA / MMCV / torch-scatter 的环境中
-python -m pip install -r requirements.txt
-python -m pip install -e . --no-deps
-python -m pip install pytest
-```
+- Point/frustum and range-view feature processing inherited from the FRNet baseline.
+- Mask-aware Haar wavelet refinement and multi-stage anisotropic wavelet context.
+- Baseline, wavelet, and all-one occupancy-mask ablation configurations for both datasets.
+- Data conversion, distributed training, evaluation, profiling, and visualization tools.
 
-默认小波配置不启用 Mamba 分支。可选 Mamba3 源码保留在 `third_party/mamba/`，安装要求单独见安装说明。
+Optional Mamba3 components are included in `third_party/mamba/`. **Mamba branches are disabled in the supplied configurations** and require a separate compatible runtime when enabled.
 
-## 数据准备
+## Installation
 
-数据集需自行申请和下载，仓库不包含数据、权重或预测。默认目录为 `data/semantickitti` 与 `data/nuscenes`；目录和自定义路径用法见 [数据说明](docs/DATASETS.md)。从仓库根目录运行：
+The training pipeline requires Linux, an NVIDIA GPU, and compatible PyTorch, CUDA, MMCV, and torch-scatter builds. The inspected core environment uses:
 
-```bash
-python tools/create_semantickitti.py --out-dir data/semantickitti
-python tools/create_nuscenes.py --root-path data/nuscenes --version v1.0
-```
+| Component | Version |
+| --- | --- |
+| Python | 3.8.20 |
+| PyTorch | 2.4.1+cu121 |
+| MMCV | 2.1.0 |
+| MMDetection | 3.3.0 |
+| MMDetection3D | 1.4.0 |
+| torch-scatter | 2.1.2+pt24cu121 |
 
-## 训练与评估
-
-```bash
-# SemanticKITTI：小波配置
-python train.py configs/rvwnet/rvwnet-semantickitti-wavelet_seg.py \
-  --work-dir work_dirs/rvwnet-semantickitti
-
-# nuScenes：小波配置
-python train.py configs/rvwnet/rvwnet-nuscenes-wavelet_seg.py \
-  --work-dir work_dirs/rvwnet-nuscenes
-
-# 替换为自己的权重路径
-python test.py configs/rvwnet/rvwnet-semantickitti-wavelet_seg.py \
-  checkpoints/rvwnet-semantickitti.pth
-
-# 两张 GPU；其他 Runner 参数可继续追加
-bash dist_train.sh configs/rvwnet/rvwnet-semantickitti-wavelet_seg.py 2
-bash dist_test.sh configs/rvwnet/rvwnet-semantickitti-wavelet_seg.py \
-  checkpoints/rvwnet-semantickitti.pth 2
-```
-
-`rvwnet-*-wavelet_seg.py` 继承对应基础配置，启用 mask-aware 小波细化及各向异性小波上下文；`*-wavelet-allone_seg.py` 是全一占用掩码消融。Mamba 分支保持原始配置中的关闭状态；整理命名不代表已确认论文最终实验设置。默认从头训练，使用 `--resume` 或 `--cfg-options load_from=...` 显式加载已有权重。
-
-## 工具与检查
-
-```bash
-python -m pytest tests -q
-python tools/profile_model.py --help
-python tools/evaluate_semantickitti_distance.py --help
-python tools/visualize_semantickitti_frame.py --help
-```
-
-评测工具的默认预测目录对应本地导出约定，使用前需准备预测并按 `--help` 指定路径。GitHub Actions 执行代码语法检查与不依赖 CUDA 的评测测试；完整模型测试需要安装 OpenMMLab 及其算子。当前验证范围见 [验证记录](docs/VALIDATION.md)。
-
-## 目录
-
-```text
-RVWNet/
-├── rvwnet/              # 模型、数据集和变换
-├── configs/             # 基础配置与 RVWNet 实验配置
-├── tools/               # 数据转换、评测、可视化、恢复训练组件
-├── tests/               # 模块与工具测试
-├── third_party/mamba/   # 原样保留的可选第三方源码
-├── requirements/        # 运行与开发依赖
-├── docs/                # 安装、数据、命名迁移和验证说明
-├── train.py / test.py   # 单卡入口
-└── dist_*.sh            # 分布式入口
-```
-
-## 来源与许可
-
-项目整理自已有研究工作区。基础模型与实现来源说明见 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)。Mamba 保留其 Apache-2.0 许可证。原工作区未提供项目级许可证，本次没有替作者指定新许可证；公开上传不等于授予项目代码的开源再使用许可。
-
-## 获取代码
-
-仓库地址为 https://github.com/cnldkp/RVWNet，默认分支为 `master`。数据、权重、输出、凭据及本地迁移记录由 Git 忽略规则排除。
+See [INSTALL.md](docs/INSTALL.md) for installation steps, compiled-operator compatibility, and optional Mamba3 requirements. These are observed environment versions, not a validated fresh-install lockfile. Optional Mamba3 requires Python 3.10 or newer.
 
 ```bash
 git clone https://github.com/cnldkp/RVWNet.git
 cd RVWNet
+
+# Install compatible PyTorch, CUDA-enabled MMCV, and torch-scatter first.
+# Follow docs/INSTALL.md, then install the remaining requirements:
+python -m pip install -r requirements.txt
+python -m pip install -e . --no-deps
 ```
+
+`mmcv-lite` does not provide the compiled operators required by this project.
+
+## Data Preparation
+
+Download the datasets from their official providers and follow their respective access and usage terms:
+
+- [SemanticKITTI](https://www.semantic-kitti.org/dataset.html): LiDAR scans and semantic labels; see also the [official dataset API](https://github.com/PRBonn/semantic-kitti-api).
+- [nuScenes](https://www.nuscenes.org/nuscenes): LiDAR samples, metadata, and lidarseg annotations.
+
+Place the data under `data/semantickitti/` and `data/nuscenes/`, or configure your own dataset roots. See [DATASETS.md](docs/DATASETS.md) for complete directory layouts, splits, and path overrides.
+
+After preparing the data, generate the metadata from the repository root:
+
+```bash
+# SemanticKITTI: generate train/val/trainval/test metadata.
+python tools/create_semantickitti.py --out-dir data/semantickitti
+
+# nuScenes: requires both trainval and test metadata/data.
+python tools/create_nuscenes.py --root-path data/nuscenes --version v1.0
+```
+
+Datasets, generated metadata, model weights, and prediction files are not distributed with this repository.
+
+## Getting Started
+
+Run the following commands from the repository root after installing dependencies and preparing the datasets.
+
+### Available Configurations
+
+| Dataset | Baseline | Wavelet | All-one Mask Ablation |
+| --- | --- | --- | --- |
+| SemanticKITTI | [Config](configs/rvwnet/rvwnet-semantickitti_seg.py) | [Config](configs/rvwnet/rvwnet-semantickitti-wavelet_seg.py) | [Config](configs/rvwnet/rvwnet-semantickitti-wavelet-allone_seg.py) |
+| nuScenes | [Config](configs/rvwnet/rvwnet-nuscenes_seg.py) | [Config](configs/rvwnet/rvwnet-nuscenes-wavelet_seg.py) | [Config](configs/rvwnet/rvwnet-nuscenes-wavelet-allone_seg.py) |
+
+The wavelet configurations enable mask-aware refinement and anisotropic wavelet context. The all-one variants retain the wavelet architecture while replacing the occupancy mask with ones. These configuration variants are provided for training and ablation; their correspondence to the reported results below has not been established in this release.
+
+### Training
+
+Single GPU:
+
+```bash
+# SemanticKITTI
+python train.py configs/rvwnet/rvwnet-semantickitti-wavelet_seg.py \
+  --work-dir work_dirs/rvwnet-semantickitti
+
+# nuScenes
+python train.py configs/rvwnet/rvwnet-nuscenes-wavelet_seg.py \
+  --work-dir work_dirs/rvwnet-nuscenes
+```
+
+Multiple GPUs; the example uses two GPUs:
+
+```bash
+bash dist_train.sh configs/rvwnet/rvwnet-semantickitti-wavelet_seg.py 2 \
+  --work-dir work_dirs/rvwnet-semantickitti
+```
+
+Training starts from scratch by default. Add `--resume` with the same work directory to resume from its latest checkpoint. Training logs and checkpoints are written under the selected work directory.
+
+### Evaluation
+
+Use a checkpoint trained with the matching model configuration. The paths below are examples; supply your own checkpoint files.
+
+```bash
+# SemanticKITTI validation
+python test.py configs/rvwnet/rvwnet-semantickitti-wavelet_seg.py \
+  checkpoints/rvwnet-semantickitti.pth
+
+# nuScenes validation
+python test.py configs/rvwnet/rvwnet-nuscenes-wavelet_seg.py \
+  checkpoints/rvwnet-nuscenes.pth
+
+# Distributed SemanticKITTI validation on two GPUs
+bash dist_test.sh configs/rvwnet/rvwnet-semantickitti-wavelet_seg.py \
+  checkpoints/rvwnet-semantickitti.pth 2
+```
+
+The supplied configurations use the validation dataloader for evaluation. These commands do not submit results to dataset test servers.
+
+### Tools and Checks
+
+```bash
+python tools/profile_model.py --help
+python tools/visualize_semantickitti_frame.py --help
+python tools/evaluate_semantickitti_distance.py --help
+
+python -m pip install -r requirements/dev.txt
+python -m pytest tests -q
+```
+
+Distance-based evaluation operates on existing exported predictions; check the tool arguments and provide the corresponding paths before running it. GitHub Actions checks syntax and selected evaluation utilities; complete model tests require the core dependencies.
+
+## Main Results
+
+The project reports the following validation results:
+
+| Dataset | Split | mIoU (%) | Pretrained Checkpoint |
+| --- | --- | ---: | --- |
+| SemanticKITTI | Validation | 70.4 | Not released |
+| nuScenes | Validation | 78.3 | Not released |
+
+These values are author-reported in the original RVWNet project description. This code release has not independently reproduced them, and does not yet include trained weights or an exact result-to-configuration mapping. Full dataset training, inference, and optional Mamba3 execution are outside the completed checks. See [VALIDATION.md](docs/VALIDATION.md) for the recorded checks and their limits.
+
+## Project Structure
+
+```text
+RVWNet/
+├── configs/             # Dataset, model, schedule, and experiment configurations
+├── rvwnet/              # Models, datasets, and data transforms
+├── tools/               # Data conversion, evaluation, profiling, and visualization
+├── tests/               # Module and utility tests
+├── third_party/         # Optional Mamba source and third-party license copies
+├── requirements/        # Runtime and development dependencies
+├── docs/                # Installation, data preparation, and validation details
+├── train.py             # Training entry point
+├── test.py              # Evaluation entry point
+├── dist_train.sh        # Distributed training launcher
+└── dist_test.sh         # Distributed evaluation launcher
+```
+
+## Citation
+
+RVWNet paper metadata and a BibTeX entry are not included in this release. For now, refer to this repository at https://github.com/cnldkp/RVWNet. For the inherited baseline, refer to the [FRNet paper and citation](https://github.com/Xiangxu-0103/FRNet#citation).
+
+## Acknowledgements
+
+This implementation builds on [FRNet: Frustum-Range Networks for Scalable LiDAR Segmentation](https://github.com/Xiangxu-0103/FRNet) and the [MMDetection3D](https://github.com/open-mmlab/mmdetection3d), [MMCV](https://github.com/open-mmlab/mmcv), and [MMEngine](https://github.com/open-mmlab/mmengine) toolkits. We thank their authors and maintainers.
+
+We also acknowledge [Mamba](https://github.com/state-spaces/mamba), [SemanticKITTI](https://www.semantic-kitti.org/dataset.html), and [nuScenes](https://www.nuscenes.org/nuscenes). Third-party code and dependencies retain their respective notices and terms; details are listed in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+
+## License
+
+The FRNet baseline is provided upstream under the Apache License 2.0; a copy is retained in [FRNet-LICENSE](third_party/licenses/FRNet-LICENSE). Bundled Mamba code retains its [Apache-2.0 license](third_party/mamba/LICENSE).
+
+A repository-wide license for RVWNet-specific additions has not yet been specified. Public availability alone does not grant a general reuse license for those additions; contact the maintainer to clarify reuse terms. Dataset licenses and access restrictions apply separately.
+
+## Questions
+
+For installation questions or bug reports, please [open an issue](https://github.com/cnldkp/RVWNet/issues) with your environment, configuration, command, and error log. Do not include private data or credentials.
