@@ -176,7 +176,7 @@ We also acknowledge [Mamba](https://github.com/state-spaces/mamba), [SemanticKIT
 
 RVWNet is released under the [Apache License 2.0](LICENSE).
 
-The FRNet baseline is provided upstream under the Apache License 2.0; a copy is retained in [FRNet-LICENSE](third_party/licenses/FRNet-LICENSE). Bundled Mamba code retains its [Apache-2.0 license](third_party/mamba/LICENSE).
+Bundled Mamba code retains its [Apache-2.0 license](third_party/mamba/LICENSE).
 
 Third-party notices and copyright statements remain applicable. Dataset licenses and access restrictions apply separately.
 
