@@ -39,11 +39,6 @@ model = dict(
                 wavelet_channels=96,
                 use_checkpoint=False,
                 checkpoint_stages=(1, 2,3,4),
-                # levels={
-                #     1: (6, 6),
-                #     2: (6, 6),
-                #     3: (6, 6),
-                #     4: (6, 6)}
                 levels={
                         1: (5, 6),
                         2: (4, 5),
