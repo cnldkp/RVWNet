@@ -1,0 +1,15 @@
+# Install a CUDA-compatible PyTorch/MMCV/torch-scatter combination first.
+torch>=2.4,<2.6
+numpy>=1.23,<2
+mmengine>=0.10.3,<1
+mmcv>=2.0.0rc4,<2.2
+mmdet>=3.0,<3.4
+mmdet3d>=1.3,<1.5
+torch-scatter>=2.1.2,<2.2
+timm>=0.6.13,<2
+matplotlib>=3.5
+opencv-python>=4.5
+Pillow>=9
+plyfile>=1.0
+nuscenes-devkit>=1.1.10,<2
+tensorboard>=2.10

@@ -1,0 +1,52 @@
+# Python and local development
+__pycache__/
+*.py[cod]
+.pytest_cache/
+*.egg-info/
+.venv/
+venv/
+.idea/
+.vscode/
+.DS_Store
+
+# Build products and compiled extensions
+build/
+dist/
+*.so
+*.o
+*.a
+*.deb
+
+# Data, model weights, predictions and experiment output
+/data/
+/datasets/
+/checkpoints/
+/work_dirs/
+/train_output/
+/test_output/
+/pred_data/
+/pre_labels/
+/results/
+/visualizations/
+/outputs/
+/logs/
+wandb/
+events.out.tfevents*
+*.pth
+*.pt
+*.ckpt
+*.onnx
+*.bin
+*.label
+*.pkl
+*.npz
+*.npy
+
+# Local credentials and migration records
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+.migration/
+.planning/
