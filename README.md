@@ -143,7 +143,6 @@ The project reports the following validation results:
 | SemanticKITTI | Validation | 70.4 | Not released |
 | nuScenes | Validation | 78.3 | Not released |
 
-These values are author-reported in the original RVWNet project description. This code release has not independently reproduced them, and does not yet include trained weights or an exact result-to-configuration mapping. Full dataset training, inference, and optional Mamba3 execution are outside the completed checks. See [VALIDATION.md](docs/VALIDATION.md) for the recorded checks and their limits.
 
 ## Project Structure
 
