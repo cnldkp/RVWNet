@@ -40,7 +40,7 @@ python -m pytest tests -q
 
 保留的 **97 个第三方 Mamba 文件**逐字节保持一致。原目录、原 Git 历史、数据、权重、预测与实验产物继续留在原位置。未使用的独立 VMamba 子项目、IDE 示例与历史计划未纳入发布树。
 
-代码上传至 `https://github.com/cnldkp/RVWNet` 时沿用远程默认分支 `master`，保留其已有 README 提交历史。原项目没有项目级许可证，本次未代替作者选定许可证。第三方来源及保留许可见 [来源说明](../THIRD_PARTY_NOTICES.md)。
+代码上传至 `https://github.com/cnldkp/RVWNet` 时沿用远程默认分支 `master`，保留其已有 README 提交历史。经维护者明确确认，RVWNet 新增代码采用 [Apache-2.0 许可证](../LICENSE)；FRNet、Mamba 等第三方代码的版权与许可说明继续保留，见 [来源说明](../THIRD_PARTY_NOTICES.md)。
 
 ## 验证边界
 

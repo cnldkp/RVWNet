@@ -7,8 +7,12 @@ name = "rvwnet"
 version = "0.1.0"
 description = "RVWNet for LiDAR point cloud semantic segmentation"
 readme = "README.md"
+license = {file = "LICENSE"}
 requires-python = ">=3.8"
 dynamic = ["dependencies"]
+
+[tool.setuptools]
+license-files = ["LICENSE", "THIRD_PARTY_NOTICES.md", "third_party/licenses/FRNet-LICENSE"]
 
 [tool.setuptools.dynamic]
 dependencies = {file = ["requirements/runtime.txt"]}

@@ -8,7 +8,7 @@ The inherited baseline comes from [FRNet: Frustum-Range Networks for Scalable Li
 
 The supplied research workspace contains wavelet/context extensions, their configurations, and training/evaluation utilities. Release preparation changed project identifiers and filenames, made paths portable, and applied the corrections documented in [docs/VALIDATION.md](docs/VALIDATION.md). Inherited components remain attributed to their original authors; this description does not claim new authorship of those components.
 
-The supplied workspace had no project-level LICENSE. No repository-wide license has been assigned here to RVWNet-specific additions, and no copyright ownership has been inferred. Consult the maintainer about reuse terms for those additions before treating the entire repository as generally reusable open-source software.
+At the maintainer's explicit direction, RVWNet-specific additions are released under the [Apache License 2.0](LICENSE). The repository-level license does not replace or remove third-party copyright statements, notices, or applicable terms. No new copyright ownership has been inferred.
 
 ## Mamba
 
