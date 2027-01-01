@@ -6,7 +6,7 @@
 
 ## About
 
-RVWNet is a LiDAR semantic segmentation framework that combines range-view features with mask-aware wavelet refinement and anisotropic wavelet context. This repository provides PyTorch implementations, training configurations, and evaluation tools for SemanticKITTI and nuScenes, built on [FRNet](https://github.com/Xiangxu-0103/FRNet) and [MMDetection3D](https://github.com/open-mmlab/mmdetection3d).
+RVWNet is a LiDAR semantic segmentation framework that combines range-view features with mask-aware wavelet refinement and anisotropic wavelet context. This repository provides PyTorch implementations, training configurations, and evaluation tools for SemanticKITTI and nuScenes, built on [MMDetection3D](https://github.com/open-mmlab/mmdetection3d).
 
 The codebase includes:
 
