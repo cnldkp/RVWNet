@@ -163,8 +163,7 @@ RVWNet/
 
 ## Citation
 
-RVWNet paper metadata and a BibTeX entry are not included in this release. For now, refer to this repository at https://github.com/cnldkp/RVWNet. For the inherited baseline, refer to the [FRNet paper and citation](https://github.com/Xiangxu-0103/FRNet#citation).
-
+RVWNet paper metadata and a BibTeX entry are not included in this release. For now, refer to this repository at https://github.com/cnldkp/RVWNet. 
 ## Acknowledgements
 
 This implementation builds on the [MMDetection3D](https://github.com/open-mmlab/mmdetection3d), [MMCV](https://github.com/open-mmlab/mmcv), and [MMEngine](https://github.com/open-mmlab/mmengine) toolkits. We thank their authors and maintainers.
