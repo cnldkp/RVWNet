@@ -76,8 +76,7 @@ Run the following commands from the repository root after installing dependencie
 | SemanticKITTI | [Config](configs/rvwnet/rvwnet-semantickitti_seg.py) | [Config](configs/rvwnet/rvwnet-semantickitti-wavelet_seg.py) | [Config](configs/rvwnet/rvwnet-semantickitti-wavelet-allone_seg.py) |
 | nuScenes | [Config](configs/rvwnet/rvwnet-nuscenes_seg.py) | [Config](configs/rvwnet/rvwnet-nuscenes-wavelet_seg.py) | [Config](configs/rvwnet/rvwnet-nuscenes-wavelet-allone_seg.py) |
 
-The wavelet configurations enable mask-aware refinement and anisotropic wavelet context. The all-one variants retain the wavelet architecture while replacing the occupancy mask with ones. These configuration variants are provided for training and ablation; their correspondence to the reported results below has not been established in this release.
-
+The wavelet configurations enable mask-aware refinement and anisotropic wavelet context. The all-one variants retain the wavelet architecture while replacing the occupancy mask with ones. These configuration variants are provided for training and ablation.
 ### Training
 
 Single GPU:
