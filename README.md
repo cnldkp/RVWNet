@@ -168,7 +168,7 @@ RVWNet paper metadata and a BibTeX entry are not included in this release. For n
 
 ## Acknowledgements
 
-This implementation builds on [FRNet: Frustum-Range Networks for Scalable LiDAR Segmentation](https://github.com/Xiangxu-0103/FRNet) and the [MMDetection3D](https://github.com/open-mmlab/mmdetection3d), [MMCV](https://github.com/open-mmlab/mmcv), and [MMEngine](https://github.com/open-mmlab/mmengine) toolkits. We thank their authors and maintainers.
+This implementation builds on the [MMDetection3D](https://github.com/open-mmlab/mmdetection3d), [MMCV](https://github.com/open-mmlab/mmcv), and [MMEngine](https://github.com/open-mmlab/mmengine) toolkits. We thank their authors and maintainers.
 
 We also acknowledge [Mamba](https://github.com/state-spaces/mamba), [SemanticKITTI](https://www.semantic-kitti.org/dataset.html), and [nuScenes](https://www.nuscenes.org/nuscenes). Third-party code and dependencies retain their respective notices and terms; details are listed in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
 
